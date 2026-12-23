@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — WanderNest</title>
+<link rel="icon" href="../assets/images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base2.css">
+<link rel="stylesheet" href="../css/services.css">
+</head>
+<body class="services-page">
+
+  <nav class="site-nav">
+    <div class="logo">
+      <span class="logo-icon">🌍</span>
+      <a href="index.html">WanderNest</a>
+    </div>
+    <div class="nav-links">
+      <a href="destination.html">Destinations</a>
+      <a href="service.html" class="active">Services</a>
+      <a href="tour-packages.html">Tour Packages</a>
+      <a href="about-contact.html">About Us</a>
+    </div>
+    <button class="cta-pill">Log In</button>
+  </nav>
+
+  <header class="page-header">
+    <span class="eyebrow">✦ Everything in one place</span>
+    <h1>Book your whole trip here</h1>
+    <p>Flights, hotels, transport, or a bundled package — search, compare, and book in a few clicks.</p>
+  </header>
+
+  <section class="service-panel-wrap">
+    <div class="service-card">
+
+      <div class="service-tabs">
+        <button class="tab-btn active" data-tab="flights">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2.5 1.5V22l4-1 4 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          <span>Flights</span>
+        </button>
+
+        <button class="tab-btn" data-tab="hotel">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4a1 1 0 0 1 1 1v2h8V5a1 1 0 1 1 2 0v13.5a1 1 0 1 1-2 0V17H8v1.5a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1zm2 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-1 4v2h8v-2H8z"/></svg>
+          <span>Hotel</span>
+        </button>
+
+        <button class="tab-btn" data-tab="transport">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v7a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7zm2.5 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm9 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM7 11h10l-1-4H8l-1 4z"/></svg>
+          <span>Transport</span>
+        </button>
+
+        <button class="tab-btn" data-tab="flight-hotel">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V8l6-3v16H3zm8 0V3l4 2v16h-4zm6 0V9l4 2v10h-4z"/></svg>
+          <span>Flight + Hotel</span>
+        </button>
+      </div>
+
+      <!-- FLIGHTS -->
+      <div class="service-panel active" data-panel="flights">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fl-from">From</label>
+            <input type="text" id="fl-from" placeholder="Departure city">
+          </div>
+          <div class="form-field">
+            <label for="fl-to">To</label>
+            <input type="text" id="fl-to" placeholder="Destination city">
+          </div>
+          <div class="form-field">
+            <label for="fl-depart">Depart</label>
+            <input type="date" id="fl-depart">
+          </div>
+          <div class="form-field">
+            <label for="fl-return">Return</label>
+            <input type="date" id="fl-return">
+          </div>
+          <div class="form-field">
+            <label for="fl-pax">Passengers</label>
+            <select id="fl-pax">
+              <option>1 Adult</option>
+              <option>2 Adults</option>
+              <option>3 Adults</option>
+              <option>Family (2+2)</option>
+            </select>
+          </div>
+        </div>
+        <button class="search-btn">Search flights</button>
+      </div>
+
+      <!-- HOTEL -->
+      <div class="service-panel" data-panel="hotel">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="ht-dest">Destination</label>
+            <input type="text" id="ht-dest" placeholder="City or hotel name">
+          </div>
+          <div class="form-field">
+            <label for="ht-checkin">Check-in</label>
+            <input type="date" id="ht-checkin">
+          </div>
+          <div class="form-field">
+            <label for="ht-checkout">Check-out</label>
+            <input type="date" id="ht-checkout">
+          </div>
+          <div class="form-field">
+            <label for="ht-rooms">Rooms</label>
+            <select id="ht-rooms">
+              <option>1 Room</option>
+              <option>2 Rooms</option>
+              <option>3 Rooms</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="ht-guests">Guests</label>
+            <select id="ht-guests">
+              <option>2 Guests</option>
+              <option>1 Guest</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+            </select>
+          </div>
+        </div>
+        <button class="search-btn">Search hotels</button>
+      </div>
+
+      <!-- TRANSPORT -->
+      <div class="service-panel" data-panel="transport">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="tr-type">Type</label>
+            <select id="tr-type">
+              <option>Car rental</option>
+              <option>Airport transfer</option>
+              <option>Train ticket</option>
+              <option>Private driver</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="tr-pickup">Pick-up location</label>
+            <input type="text" id="tr-pickup" placeholder="City or airport">
+          </div>
+          <div class="form-field">
+            <label for="tr-date">Pick-up date</label>
+            <input type="date" id="tr-date">
+          </div>
+          <div class="form-field">
+            <label for="tr-return-date">Drop-off date</label>
+            <input type="date" id="tr-return-date">
+          </div>
+        </div>
+        <button class="search-btn">Search transport</button>
+      </div>
+
+      <!-- FLIGHT + HOTEL -->
+      <div class="service-panel" data-panel="flight-hotel">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fh-from">From</label>
+            <input type="text" id="fh-from" placeholder="Departure city">
+          </div>
+          <div class="form-field">
+            <label for="fh-to">To</label>
+            <input type="text" id="fh-to" placeholder="Destination city">
+          </div>
+          <div class="form-field">
+            <label for="fh-depart">Depart</label>
+            <input type="date" id="fh-depart">
+          </div>
+          <div class="form-field">
+            <label for="fh-return">Return</label>
+            <input type="date" id="fh-return">
+          </div>
+          <div class="form-field">
+            <label for="fh-pax">Travelers</label>
+            <select id="fh-pax">
+              <option>1 Adult</option>
+              <option>2 Adults</option>
+              <option>Family (2+2)</option>
+            </select>
+          </div>
+        </div>
+        <button class="search-btn">Search bundles</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="why-section">
+    <div class="why-heading">
+      <h2>Why book with WanderNest</h2>
+      <p>Everything you need for a trip, backed by real support when it matters.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.6-6.3 4.6 2.3-7.2-6-4.6h7.6z"/></svg>
+        </div>
+        <h3>Best price guarantee</h3>
+        <p>Find it cheaper elsewhere? We'll match it, no questions asked.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <h3>24/7 support</h3>
+        <p>Real humans, day or night, whenever your trip needs a hand.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg>
+        </div>
+        <h3>Secure booking</h3>
+        <p>Encrypted payments and verified partners at every step.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 9 4-18 3 9h4"/></svg>
+        </div>
+        <h3>Flexible changes</h3>
+        <p>Plans change — most bookings can be adjusted with no fuss.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="deals-section">
+    <div class="section-heading">
+      <h2>Popular service deals</h2>
+      <span>Updated daily</span>
+    </div>
+    <div class="deals-grid">
+
+      <div class="deal-card">
+        <div class="deal-img" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400');">
+          <span class="deal-tag">Flights</span>
+        </div>
+        <div class="deal-body">
+          <h4>Round-trip flights</h4>
+          <p>To Southeast Asia</p>
+          <div class="deal-price">from <strong>$329</strong></div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400');">
+          <span class="deal-tag">Hotel</span>
+        </div>
+        <div class="deal-body">
+          <h4>Beachfront resorts</h4>
+          <p>3+ nights, breakfast included</p>
+          <div class="deal-price">from <strong>$89</strong>/night</div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img" style="background-image:url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400');">
+          <span class="deal-tag">Transport</span>
+        </div>
+        <div class="deal-body">
+          <h4>Airport transfers</h4>
+          <p>Private car, meet & greet</p>
+          <div class="deal-price">from <strong>$25</strong></div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400');">
+          <span class="deal-tag">Flight + Hotel</span>
+        </div>
+        <div class="deal-body">
+          <h4>City break bundles</h4>
+          <p>4 nights + return flights</p>
+          <div class="deal-price">from <strong>$549</strong></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-col">
+        <p class="footer-brand">WANDERNEST</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">EXPLORE</p>
+        <a href="destination.html">Destinations</a>
+        <a href="#">Tour Packages</a>
+        <a href="service.html">Services</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">COMPANY</p>
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">LEGAL</p>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 WanderNest. TWEB113 Group Project.</p>
+    </div>
+  </footer>
+
+  <script src="../js/services.js"></script>
+
+</body>
+</html>

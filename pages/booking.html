@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderNest — Book Your Trip</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/patterns.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="nav__logo"><img src="../assets/images/logo.png" alt="WanderNest logo" class="nav__logo-img">WanderNest</a>
+    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav__links">
+      <li><a href="destination.html">Destinations</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="tour-packages.html">Tour Packages</a></li>
+      <li><a href="about-contact.html">About Us</a></li>
+      <li><a href="login.html" class="btn btn-primary" style="padding:0.5rem 1.25rem;">Log In</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="section booking-hero hero-photo hero-photo--booking">
+    <div class="container">
+      <p class="eyebrow">Step 1 of 2 — Trip Details</p>
+      <h1>Book Your Trip</h1>
+      <p class="lede">Pick a destination, tell us the dates, and we'll take care of the rest. Review everything below before heading to payment.</p>
+    </div>
+  </section>
+
+  <section class="section booking-body">
+    <div class="container booking-layout">
+
+      <form id="bookingForm" novalidate>
+
+        <fieldset>
+          <legend>Trip</legend>
+
+          <div class="form-field">
+            <label for="destination">Destination</label>
+            <select id="destination" name="destination" required>
+              <option value="">Select a destination</option>
+            </select>
+            <span class="form-error">Please choose a destination</span>
+          </div>
+
+          <!-- 已选择的旅游套餐详情 -->
+          <div id="package-details" class="package-details" aria-live="polite">
+            <p class="muted">Select a destination to see the tour package included.</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="date">Travel Date</label>
+              <input type="date" id="date" name="date" required>
+              <span class="form-error">Please select a date</span>
+            </div>
+            <div class="form-field">
+              <label for="guests">Guests</label>
+              <input type="number" id="guests" name="guests" min="1" value="1" required>
+              <span class="form-error">At least 1 guest required</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your Details</legend>
+
+          <div class="form-field">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" required>
+            <span class="form-error">Please enter your full name</span>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+              <span class="form-error">Enter a valid email address</span>
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+60 12-345 6789" required>
+              <span class="form-error">Enter a valid phone number</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Promotion</legend>
+          <div class="promo-row">
+            <div class="form-field" style="flex:1;">
+              <label for="promo-code">Promo Code</label>
+              <input type="text" id="promo-code" placeholder="e.g. WANDER10">
+            </div>
+            <button type="button" id="promo-apply" class="btn btn-secondary">Apply</button>
+          </div>
+          <p id="promo-message" class="form-hint">Try <span class="mono">WANDER10</span> or <span class="mono">STUDENT15</span>.</p>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-block">Proceed to Payment</button>
+      </form>
+
+      <!-- 预订摘要 + 当前促销优惠 + 总价格 -->
+      <aside class="booking-sidebar">
+        <div class="card summary-card">
+          <h3>Booking Summary</h3>
+          <dl class="summary-list">
+            <div><dt>Package</dt><dd id="summary-package">—</dd></div>
+            <div><dt>Destination</dt><dd id="summary-destination">—</dd></div>
+            <div><dt>Guests</dt><dd id="summary-guests">1</dd></div>
+          </dl>
+          <hr>
+          <dl class="summary-list price-breakdown">
+            <div><dt>Subtotal</dt><dd id="summary-subtotal" class="mono">$0.00</dd></div>
+            <div><dt>Discount</dt><dd id="summary-discount" class="mono">$0.00</dd></div>
+            <div class="total-row"><dt>Total</dt><dd id="summary-total" class="mono">$0.00</dd></div>
+          </dl>
+        </div>
+
+        <div class="card" id="promotion">
+          <h3>Current Promotions</h3>
+          <ul class="promo-list">
+            <li><span class="mono">WANDER10</span> — 10% off any package</li>
+            <li><span class="mono">STUDENT15</span> — 15% off for student travelers</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ============ BOOKING HISTORY ============ -->
+  <section class="section booking-history-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2>Your Booking History</h2>
+          <p class="muted">Trips you've booked and paid for on this device.</p>
+        </div>
+        <button type="button" id="clear-history" class="btn btn-secondary btn-small">Clear History</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table" id="history-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Destination</th>
+              <th>Package</th>
+              <th>Travel Date</th>
+              <th>Guests</th>
+              <th>Total Paid</th>
+              <th>Method</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+      <p id="history-empty" class="muted" hidden>No past bookings yet — once you complete a payment, it'll show up here.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4>WanderNest</h4>
+      <p style="color:var(--color-cloud);opacity:.75;font-size:var(--fs-small);">Your journey, planned right.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="service.html">Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about-contact.html">About Us</a></li>
+        <li><a href="about-contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 WanderNest. TWEB113 Group Project.</div>
+</footer>
+
+<script src="../js/packages-data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/booking.js"></script>
+</body>
+</html>

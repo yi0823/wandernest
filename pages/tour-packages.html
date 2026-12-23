@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderNest — Tour Packages</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/tour-packages.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="nav__logo"><img src="../assets/images/logo.png" alt="WanderNest logo" class="nav__logo-img">WanderNest</a>
+    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav__links">
+      <li><a href="destination.html">Destinations</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="tour-packages.html" aria-current="page">Tour Packages</a></li>
+      <li><a href="about-contact.html">About Us</a></li>
+      <li><a href="login.html" class="btn btn-primary" style="padding:0.5rem 1.25rem;">Log In</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="section packages-hero hero-photo hero-photo--packages">
+    <div class="container">
+      <p class="eyebrow">Tour Packages</p>
+      <h1>Handpicked trips, ready to book.</h1>
+      <p class="lede">Browse our most popular tour packages below. Pick a destination to see what's included, then head straight to booking.</p>
+    </div>
+  </section>
+
+  <section class="section packages-body">
+    <div class="container">
+
+      <!-- Destination Package Toggle Tabs -->
+      <div class="package-tabs" id="package-tabs" role="tablist" aria-label="Tour packages"></div>
+
+      <!--Package Details -->
+      <div class="card package-detail-panel" id="package-detail" aria-live="polite"></div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4>WanderNest</h4>
+      <p style="color:var(--color-cloud);opacity:.75;font-size:var(--fs-small);">Your journey, planned right.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="service.html">Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about-contact.html">About Us</a></li>
+        <li><a href="about-contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 WanderNest. TWEB113 Group Project.</div>
+</footer>
+
+<script src="../js/packages-data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/tour-packages.js"></script>
+</body>
+</html>

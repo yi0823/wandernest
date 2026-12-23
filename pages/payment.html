@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderNest — Payment</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/patterns.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="nav__logo"><img src="../assets/images/logo.png" alt="WanderNest logo" class="nav__logo-img">WanderNest</a>
+    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav__links">
+      <li><a href="destination.html">Destinations</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="tour-packages.html">Tour Packages</a></li>
+      <li><a href="about-contact.html">About Us</a></li>
+      <li><a href="login.html" class="btn btn-primary" style="padding:0.5rem 1.25rem;">Log In</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="section booking-hero hero-photo hero-photo--payment">
+    <div class="container">
+      <a href="booking.html" class="back-link">&larr; Back to Booking</a>
+      <p class="eyebrow">Step 2 of 2 — Payment</p>
+      <h1>Complete Your Payment</h1>
+      <p class="lede">Review your booking and securely enter your payment details.</p>
+    </div>
+  </section>
+
+  <!-- 没有预订数据时的提示（比如用户直接打开这个页面） -->
+  <section class="section" id="empty-state" hidden>
+    <div class="container empty-state">
+      <h2>No active booking found</h2>
+      <p class="muted">Start by choosing a destination and package on the booking page.</p>
+      <a href="booking.html" class="btn btn-primary">Go to Booking</a>
+    </div>
+  </section>
+
+  <section class="section" id="payment-content">
+    <div class="container payment-layout">
+
+      <form id="paymentForm" novalidate class="card payment-form">
+        <h2>Payment Details</h2>
+
+        <fieldset>
+          <legend>Payment Method</legend>
+          <div class="payment-methods" role="radiogroup" aria-label="Payment method">
+            <label class="payment-method-option">
+              <input type="radio" name="paymentMethod" value="card" checked>
+              <span class="pm-icon" aria-hidden="true">&#128179;</span>
+              <span>Card</span>
+            </label>
+            <label class="payment-method-option">
+              <input type="radio" name="paymentMethod" value="duitnow">
+              <img class="pm-icon pm-icon--img" src="../assets/images/payment-icons/duitnow.png" alt="" aria-hidden="true">
+              <span>DuitNow</span>
+            </label>
+            <label class="payment-method-option">
+              <input type="radio" name="paymentMethod" value="alipay">
+              <img class="pm-icon pm-icon--img" src="../assets/images/payment-icons/alipay.png" alt="" aria-hidden="true">
+              <span>Alipay</span>
+            </label>
+            <label class="payment-method-option">
+              <input type="radio" name="paymentMethod" value="paypal">
+              <img class="pm-icon pm-icon--img" src="../assets/images/payment-icons/paypal.png" alt="" aria-hidden="true">
+              <span>PayPal</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="card-fields">
+          <div class="form-field">
+            <label for="card-name">Name on Card</label>
+            <input type="text" id="card-name" name="cardName" required>
+            <span class="form-error">Enter the name on card</span>
+          </div>
+          <div class="form-field">
+            <label for="card-number">Card Number</label>
+            <input type="text" id="card-number" name="cardNumber" inputmode="numeric" placeholder="4111 1111 1111 1111" required>
+            <span class="form-error">Enter a valid card number</span>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="expiry">Expiry</label>
+              <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required>
+              <span class="form-error">Use MM/YY format</span>
+            </div>
+            <div class="form-field">
+              <label for="cvv">CVV</label>
+              <input type="text" id="cvv" name="cvv" inputmode="numeric" placeholder="123" required>
+              <span class="form-error">Enter a valid CVV</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="ewallet-panel" class="ewallet-panel" hidden>
+          <p id="ewallet-message" class="muted"></p>
+          <div class="ewallet-mock-qr" aria-hidden="true">
+            <span>QR</span>
+          </div>
+          <p class="form-hint">This is a demo — no real redirect happens. Click "Confirm Payment" to simulate completing the transaction.</p>
+        </div>
+
+        <h3 class="form-subheading">Billing Address</h3>
+        <div class="form-field">
+          <label for="billing-address">Address</label>
+          <input type="text" id="billing-address" name="billingAddress" required>
+          <span class="form-error">Enter your billing address</span>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" required>
+            <span class="form-error">Enter your city</span>
+          </div>
+          <div class="form-field">
+            <label for="postal">Postal Code</label>
+            <input type="text" id="postal" name="postal" required>
+            <span class="form-error">Enter your postal code</span>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="country">Country</label>
+          <input type="text" id="country" name="country" required>
+          <span class="form-error">Enter your country</span>
+        </div>
+
+        <p class="secure-note">
+          <span aria-hidden="true">&#128274;</span>
+          Your payment is encrypted in transit. This is a TWEB113 class project demo — no real transactions are processed and no card data is stored.
+        </p>
+
+        <button type="submit" class="btn btn-primary btn-block">Confirm Payment</button>
+      </form>
+
+      <aside class="card order-summary">
+        <h3>Booking Summary</h3>
+        <dl class="summary-list">
+          <div><dt>Package</dt><dd id="pay-package">—</dd></div>
+          <div><dt>Destination</dt><dd id="pay-destination">—</dd></div>
+          <div><dt>Travel Date</dt><dd id="pay-date">—</dd></div>
+          <div><dt>Guests</dt><dd id="pay-guests">—</dd></div>
+        </dl>
+        <hr>
+        <h4>Customer</h4>
+        <dl class="summary-list">
+          <div><dt>Name</dt><dd id="pay-customer-name">—</dd></div>
+          <div><dt>Email</dt><dd id="pay-customer-email">—</dd></div>
+          <div><dt>Phone</dt><dd id="pay-customer-phone">—</dd></div>
+        </dl>
+        <hr>
+        <dl class="summary-list price-breakdown">
+          <div><dt>Subtotal</dt><dd id="pay-subtotal" class="mono">$0.00</dd></div>
+          <div><dt>Discount</dt><dd id="pay-discount" class="mono">$0.00</dd></div>
+          <div class="total-row"><dt>Total Amount</dt><dd id="pay-total" class="mono">$0.00</dd></div>
+        </dl>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4>WanderNest</h4>
+      <p style="color:var(--color-cloud);opacity:.75;font-size:var(--fs-small);">Your journey, planned right.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="service.html">Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about-contact.html">About Us</a></li>
+        <li><a href="about-contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 WanderNest. TWEB113 Group Project.</div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/payment.js"></script>
+</body>
+</html>

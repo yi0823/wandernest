@@ -1,0 +1,124 @@
+
+:root{
+  --ink:#0c1c2c;
+  --paper:#f4f1ea;
+  --pill-bg: rgba(244,241,234,0.14);
+  --pill-border: rgba(244,241,234,0.35);
+  --accent:#1d4ed8;
+  --accent-dark:#1e4f85;
+  --muted:#5b6472;
+  --card-bg:#f0f0f0;
+  --line:#e3e6ea;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ height:100%; }
+html{ overflow-x:hidden; }
+
+body{
+  font-family:'Inter', sans-serif;
+  color:var(--ink);
+  background: oklch(94.025% 0.01485 286.012);
+}
+
+a{ text-decoration:none; }
+
+/* ---------- Logo (shared mark, pages may override color/weight) ---------- */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Fraunces', serif;
+  font-weight:500;
+  font-size:1.15rem;
+  letter-spacing:0.02em;
+}
+
+.logo img{
+  height:40px;
+  width:auto;
+  object-fit:contain;
+}
+
+.logo svg{ opacity:0.95; }
+
+/* ---------- CTA pill button (used in every nav) ---------- */
+.cta-pill{
+  background:var(--accent);
+  color:#ffffff;
+  border:none;
+  padding:12px 26px;
+  border-radius:999px;
+  font-size:0.9rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .2s ease, background .2s ease;
+}
+
+.cta-pill:hover{
+  background:var(--accent-dark);
+  transform:translateY(-1px);
+}
+
+/* ---------- Footer (identical on every page) ---------- */
+.site-footer{
+  margin:20px auto 0;
+  border-top:1px solid hsl(216, 5%, 81%);
+  font-family:'Inter', sans-serif;
+}
+
+.footer-main{
+  max-width:1160px;
+  margin:0 auto;
+  padding:56px 24px 40px;
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+.footer-col{
+  min-width:150px;
+}
+
+.footer-brand,
+.footer-heading{
+  font-size:0.9rem;
+  font-weight:800;
+  letter-spacing:0.04em;
+  color:var(--ink);
+  margin-bottom:20px;
+}
+
+.footer-col a{
+  display:block;
+  color:#5b6472;
+  font-size:0.95rem;
+  margin-bottom:16px;
+  transition:color 0.2s ease;
+}
+
+.footer-col a:hover{
+  color:var(--accent);
+}
+
+.footer-bottom{
+  border-top:1px solid #e3e6ea;
+  padding:24px;
+  text-align:center;
+}
+
+.footer-bottom p{
+  color:#7b8494;
+  font-size:0.88rem;
+}
+
+@media (max-width:700px){
+  .footer-main{
+    flex-wrap:wrap;
+    gap:36px;
+  }
+  .footer-col{
+    min-width:45%;
+  }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderNest — Register</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/register.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="nav__logo"><img src="../assets/images/logo.png" alt="WanderNest logo" class="nav__logo-img">WanderNest</a>
+    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav__links">
+      <li><a href="destination.html">Destinations</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="tour-packages.html">Tour Packages</a></li>
+      <li><a href="about-contact.html">About Us</a></li>
+      <li><a href="login.html" class="btn btn-primary" style="padding:0.5rem 1.25rem;">Log In</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="section auth-hero hero-photo hero-photo--register">
+    <div class="container">
+      <p class="eyebrow">Join WanderNest</p>
+      <h1>Create your account</h1>
+      <p class="lede">Sign up in a minute to save trips, track bookings, and get first access to new tour packages.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container auth-layout">
+
+      <form id="registerForm" class="auth-form" novalidate>
+        <h2>Registration</h2>
+
+        <div class="form-field">
+          <label for="reg-fullname">Full Name</label>
+          <input type="text" id="reg-fullname" name="fullname" required>
+          <span class="form-error">Please enter your full name</span>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" name="email" required>
+          <span class="form-error">Enter a valid email address</span>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" name="password" required>
+          <span class="form-error">Password must be at least 8 characters</span>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-confirm-password">Confirm Password</label>
+          <input type="password" id="reg-confirm-password" name="confirmPassword" required>
+          <span class="form-error">Passwords do not match</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        <p id="register-success" class="form-hint success" hidden>Account created — redirecting you to log in&hellip;</p>
+
+        <p class="form-switch muted">Already have an account? <a href="login.html">Log in</a></p>
+      </form>
+
+      <aside class="card auth-side" style="padding:var(--space-4);">
+        <h3>Member Perks</h3>
+        <ul class="perk-list">
+          <li><span class="perk-icon" aria-hidden="true">&#127991;</span><span><strong>Member-only discounts</strong><span>Extra savings on select tour packages, all year round.</span></span></li>
+          <li><span class="perk-icon" aria-hidden="true">&#9200;</span><span><strong>Early access</strong><span>See new destinations and deals before anyone else.</span></span></li>
+          <li><span class="perk-icon" aria-hidden="true">&#128203;</span><span><strong>Saved booking history</strong><span>Every trip you book is saved to your account automatically.</span></span></li>
+          <li><span class="perk-icon" aria-hidden="true">&#9889;</span><span><strong>Faster checkout</strong><span>Your details are pre-filled the next time you book.</span></span></li>
+        </ul>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4>WanderNest</h4>
+      <p style="color:var(--color-cloud);opacity:.75;font-size:var(--fs-small);">Your journey, planned right.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="service.html">Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about-contact.html">About Us</a></li>
+        <li><a href="about-contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 WanderNest. TWEB113 Group Project.</div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/register.js"></script>
+</body>
+</html>

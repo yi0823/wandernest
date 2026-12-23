@@ -1,0 +1,285 @@
+/* ==========================================================================
+   BASE / RESET
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--color-ink);
+  background: var(--color-cloud);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: var(--lh-tight);
+  margin: 0 0 var(--space-2);
+  color: var(--color-ink);
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+p { margin: 0 0 var(--space-2); color: var(--color-stone); }
+
+a {
+  color: var(--color-blue);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* Visible keyboard focus everywhere — accessibility requirement */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+ul, ol { padding-left: 1.25rem; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---- Layout helpers ---- */
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+.section {
+  padding-block: var(--space-6);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  border: 2px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.btn:hover { transform: translateY(-2px); text-decoration: none; }
+
+.btn-primary {
+  background: var(--color-blue-deep);
+  color: var(--color-paper);
+}
+.btn-primary:hover { box-shadow: var(--shadow-card-hover); }
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--color-paper);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-4px); }
+
+/* ---- Forms (shared by Booking / Contact / Login / Register / Payment) ---- */
+.form-field {
+  margin-bottom: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.form-field label {
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--color-blue);
+  outline: none;
+}
+.form-error {
+  color: var(--color-error);
+  font-size: var(--fs-small);
+  display: none;
+}
+.form-field.invalid input,
+.form-field.invalid select {
+  border-color: var(--color-error);
+}
+.form-field.invalid .form-error { display: block; }
+
+/* ---- "Data" text (dates / prices / flight-style codes) ---- */
+.mono { font-family: var(--font-mono); }
+
+/* ---- Small text utilities used across pages ---- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-blue);
+  margin-bottom: var(--space-1);
+}
+.lede {
+  font-size: 1.125rem;
+  max-width: 60ch;
+}
+.muted { color: var(--color-stone); }
+
+.btn-block { width: 100%; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+@media (min-width: 560px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+
+.form-hint {
+  font-size: var(--fs-small);
+  color: var(--color-stone);
+  margin-top: var(--space-1);
+}
+.form-hint.success { color: var(--color-success); }
+.form-hint.error { color: var(--color-error); }
+
+.btn-small { padding: 0.5rem 1rem; font-size: var(--fs-small); }
+
+/* ---- Data table (Booking History, and any other tabular data) ---- */
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+.section-header-row h2 { margin-bottom: 0.25rem; }
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.875rem 1rem;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-line);
+}
+.data-table th {
+  background: var(--color-cloud);
+  color: var(--color-stone);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: var(--color-blue-tint); }
+.data-table td.mono { font-size: 0.8125rem; }
+
+.status-pill {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(47, 158, 68, 0.12);
+  color: var(--color-success);
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 var(--space-3);
+}
+legend {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+.form-subheading {
+  font-size: 1rem;
+  margin-top: var(--space-3);
+}
+
+/* ---- Description lists used for summaries (Booking / Payment) ---- */
+.summary-list { margin: 0; }
+.summary-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: 0.375rem;
+}
+.summary-list dt { color: var(--color-stone); font-size: var(--fs-small); }
+.summary-list dd { margin: 0; font-weight: 600; text-align: right; }
+.summary-list.price-breakdown .total-row dt,
+.summary-list.price-breakdown .total-row dd {
+  font-size: 1.125rem;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.summary-list hr,
+hr { border: none; border-top: 1px solid var(--color-line); margin: var(--space-2) 0; }
